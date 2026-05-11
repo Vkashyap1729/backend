@@ -1,0 +1,99 @@
+tools:
+  get_categories:
+    name: get_categories
+    kind: local
+    description: "List skill categories, optionally filtered by name"
+    impl: "app.tools.skill_tools.categories:get_categories"
+    args_schema_ref: "app.schemas.taxonomy:GetCategoriesArgs"
+    requires_approval: false
+    agents: [skill_agent]
+
+  create_category:
+    name: create_category
+    kind: local
+    description: "Create a new skill category"
+    impl: "app.tools.skill_tools.categories:create_category"
+    args_schema_ref: "app.schemas.taxonomy:CreateCategoryArgs"
+    requires_approval: true
+    agents: [skill_agent]
+
+  get_skills:
+    name: get_skills
+    kind: local
+    description: "Deterministic filter — list skills by category and/or status"
+    impl: "app.tools.skill_tools.skills:get_skills"
+    args_schema_ref: "app.schemas.taxonomy:GetSkillsArgs"
+    requires_approval: false
+    agents: [skill_agent]
+
+  search_skills:
+    name: search_skills
+    kind: local
+    description: "NLP retrieval — fuzzy + semantic search over skill names and descriptions"
+    impl: "app.tools.skill_tools.search:search_skills"
+    args_schema_ref: "app.schemas.taxonomy:SearchSkillsArgs"
+    requires_approval: false
+    agents: [skill_agent]
+
+  extract_skills_from_text:
+    name: extract_skills_from_text
+    kind: local
+    description: "Extract and match skills from a job description or free text"
+    impl: "app.tools.skill_tools.search:extract_skills_from_text"
+    args_schema_ref: "app.schemas.taxonomy:ExtractSkillsArgs"
+    requires_approval: false
+    agents: [skill_agent]
+
+  create_skill:
+    name: create_skill
+    kind: local
+    description: "Create a new skill in the taxonomy"
+    impl: "app.tools.skill_tools.skills:create_skill"
+    args_schema_ref: "app.schemas.taxonomy:CreateSkillArgs"
+    requires_approval: true
+    agents: [skill_agent]
+
+  update_skill:
+    name: update_skill
+    kind: local
+    description: "Update a skill's name or description"
+    impl: "app.tools.skill_tools.skills:update_skill"
+    args_schema_ref: "app.schemas.taxonomy:UpdateSkillArgs"
+    requires_approval: true
+    agents: [skill_agent]
+
+  change_skill_status:
+    name: change_skill_status
+    kind: local
+    description: "Change a skill's status (ACTIVE, INACTIVE, DRAFT)"
+    impl: "app.tools.skill_tools.skills:change_skill_status"
+    args_schema_ref: "app.schemas.taxonomy:ChangeSkillStatusArgs"
+    requires_approval: true
+    agents: [skill_agent]
+
+  get_proficiency_levels:
+    name: get_proficiency_levels
+    kind: local
+    description: "List proficiency levels for a skill"
+    impl: "app.tools.skill_tools.proficiency:get_proficiency_levels"
+    args_schema_ref: "app.schemas.taxonomy:GetProficiencyArgs"
+    requires_approval: false
+    agents: [skill_agent]
+
+  create_proficiency_level:
+    name: create_proficiency_level
+    kind: local
+    description: "Create a proficiency level for a skill"
+    impl: "app.tools.skill_tools.proficiency:create_proficiency_level"
+    args_schema_ref: "app.schemas.taxonomy:CreateProficiencyArgs"
+    requires_approval: true
+    agents: [skill_agent]
+
+  update_proficiency_level:
+    name: update_proficiency_level
+    kind: local
+    description: "Update a proficiency level's definition or examples"
+    impl: "app.tools.skill_tools.proficiency:update_proficiency_level"
+    args_schema_ref: "app.schemas.taxonomy:UpdateProficiencyArgs"
+    requires_approval: true
+    agents: [skill_agent]

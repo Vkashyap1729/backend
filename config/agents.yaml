@@ -1,0 +1,20 @@
+defaults:
+  provider: openai
+  model: gpt-4o-mini
+  temperature: 0.2
+
+agents:
+  coordinator:
+    provider: openai
+    model: gpt-4o-mini
+    temperature: 0.0
+  skill_agent:
+    provider: openai
+    model: gpt-4o-mini
+    temperature: 0.2
+    max_tokens: 2048
+
+embeddings:
+  default:
+    provider: openai
+    model: text-embedding-3-small

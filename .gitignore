@@ -1,0 +1,25 @@
+# Environment files
+.env
+.env.*
+*.env
+
+# Python virtual env
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
+
+# Logs
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# Docker
+pgdata/
