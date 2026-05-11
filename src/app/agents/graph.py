@@ -94,8 +94,6 @@ def _build_skill_agent(builder: StateGraph, registry) -> None:
         except Exception as e:
             log.error(f"_after_review: error in edge function: {e}", exc_info=True)
             return "skill_agent"  # Fallback: always return valid destination
-        log.debug("_after_review: no AI message found, re-invoking agent")
-        return "skill_agent"
 
     builder.add_conditional_edges("skill_agent", _should_continue)
     builder.add_conditional_edges("skill_agent_review", _after_review)

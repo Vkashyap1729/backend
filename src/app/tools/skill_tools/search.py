@@ -25,7 +25,7 @@ async def search_skills(
     query_vector = await embed_text_safe(query)
 
     if query_vector is None:
-        log.warning("search_skills_no_vector", query=query)
+        log.warning("search_skills: no embedding vector generated", query=query)
         return []
 
     results = await search_repo.search_skills_hybrid(

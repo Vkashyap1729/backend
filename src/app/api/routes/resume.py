@@ -60,13 +60,14 @@ async def resume(thread_id: str, body: ResumeRequest, request: Request):
 
 
 async def _error_stream(thread_id: str, run_id: str, error_code: str, error_msg: str):
-    """Helper to stream error responses."""
+    """Helper to stream error responses. Always emits RUN_FINISHED so the client doesn't hang."""
     import json
-    
+
     def _sse(data: dict) -> str:
         return f"data: {json.dumps(data)}\n\n"
-    
-    from app.streaming.translator import run_started, run_error
-    
+
+    from app.streaming.translator import run_error, run_finished, run_started
+
     yield _sse(run_started(thread_id, run_id))
     yield _sse(run_error(error_code, error_msg))
+    yield _sse(run_finished(thread_id, run_id))

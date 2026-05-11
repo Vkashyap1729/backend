@@ -94,6 +94,9 @@ async def chat(body: ChatRequest, request: Request):
 
 
 async def _error_stream(thread_id: str, run_id: str, error_code: str, error_msg: str):
-    """Helper to stream error responses."""
+    """Helper to stream error responses. Always emits RUN_FINISHED so the client doesn't hang."""
+    from app.streaming.translator import run_finished
+
     yield _sse(run_started(thread_id, run_id))
     yield _sse(run_error(error_code, error_msg))
+    yield _sse(run_finished(thread_id, run_id))
