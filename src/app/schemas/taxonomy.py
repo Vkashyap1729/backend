@@ -102,13 +102,17 @@ class GetProficiencyArgs(BaseModel):
 
 class CreateProficiencyArgs(BaseModel):
     skill_id: UUID = Field(..., description="UUID of the parent skill")
-    level: str = Field(..., description="Proficiency level name as specified by the user (free-form text, not restricted to fixed categories)")
+    level: Literal["Beginner", "Intermediate", "Advanced", "Expert"] = Field(
+        ..., description="Proficiency level (Beginner, Intermediate, Advanced, or Expert)"
+    )
     definitions: str = Field(..., description="Behavioural definition of this level")
     examples: list[str] | None = Field(None, description="Concrete examples")
 
 
 class UpdateProficiencyArgs(BaseModel):
     proficiency_id: int = Field(..., description="ID of the proficiency level to update")
-    level: str | None = Field(None, description="New proficiency level name (optional, free-form text)")
+    level: Literal["Beginner", "Intermediate", "Advanced", "Expert"] | None = Field(
+        None, description="New proficiency level (optional)"
+    )
     definitions: str | None = Field(None, description="New definitions (optional)")
     examples: list[str] | None = Field(None, description="New examples (optional)")

@@ -21,9 +21,17 @@ Use this for any request about the skill taxonomy database:
 - "Mark the jQuery skill as INACTIVE"
 - "What proficiency levels exist for React?"
 
+**IMPORTANT: Follow-up messages in a skill conversation MUST also route to `skill_agent`.**
+If the conversation context shows the user was discussing skills, categories, or proficiency
+levels, then follow-up messages like these MUST route to `skill_agent`:
+- "yes", "do it", "go ahead", "sure"
+- "based on your idea", "just add it", "use your suggestion"
+- "change the name to ...", "make it active"
+- Any message that continues or responds to a previous skill-related exchange
+
 ## Route: `unavailable`
-Use this for EVERYTHING else — weather, coding help, jokes, general questions, requests for
-agents that are not listed above (HR, finance, analytics, etc.).
+Use this ONLY when the message is clearly about a topic unrelated to skill taxonomy AND
+the conversation context does not suggest a skill-related follow-up.
 
 Examples of unavailable requests:
 - "What's the weather today?"
